@@ -1,0 +1,1920 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ASAS Bahasa Indonesia XI Fase F - SMA Negeri 29 Maluku Tengah</title>
+  <style>
+    :root {
+      --navy-dark: #0b1930;
+      --navy: #0f2342;
+      --navy-light: #1a365d;
+      --navy-soft: #264875;
+      --gold: #d4af37;
+      --gold-dark: #b59220;
+      --gold-soft: #fbf4dc;
+      --white: #ffffff;
+      --bg: #f3f6fa;
+      --surface: #ffffff;
+      --text: #1e293b;
+      --text-muted: #52627a;
+      --border: #d8e1ec;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --warning: #b45309;
+      --warning-bg: #fef3c7;
+      --shadow-sm: 0 2px 6px rgba(15, 35, 66, 0.08);
+      --shadow-md: 0 10px 28px rgba(15, 35, 66, 0.12);
+      --radius: 14px;
+      --radius-sm: 10px;
+      --font: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* Utility & Views */
+    .hidden { display: none !important; }
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: var(--font);
+      font-size: 0.95rem;
+      font-weight: 700;
+      padding: 12px 22px;
+      border-radius: var(--radius-sm);
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-decoration: none;
+    }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+      color: var(--white);
+      box-shadow: 0 4px 12px rgba(15, 35, 66, 0.22);
+    }
+    .btn-primary:hover:not(:disabled) {
+      transform: translateY(-1px);
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 100%);
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+      color: var(--navy-dark);
+      box-shadow: 0 4px 12px rgba(212, 175, 55, 0.35);
+    }
+    .btn-gold:hover:not(:disabled) { transform: translateY(-1px); filter: brightness(1.05); }
+    .btn-outline {
+      background: var(--white);
+      color: var(--navy);
+      border-color: var(--border);
+    }
+    .btn-outline:hover:not(:disabled) { border-color: var(--navy); background: #f8fafc; }
+    .btn-success { background: var(--success); color: var(--white); }
+    .btn-success:hover:not(:disabled) { filter: brightness(1.08); }
+    .btn-danger { background: var(--danger); color: var(--white); }
+    .btn-danger:hover:not(:disabled) { filter: brightness(1.08); }
+    .btn-sm { padding: 8px 14px; font-size: 0.85rem; }
+
+    /* Top Brand Bar */
+    .topbar {
+      background: linear-gradient(90deg, var(--navy-dark) 0%, var(--navy) 60%, var(--navy-light) 100%);
+      color: var(--white);
+      border-bottom: 3px solid var(--gold);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: var(--shadow-sm);
+    }
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.12);
+      border: 2px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .brand-logo img { width: 100%; height: 100%; object-fit: cover; }
+    .brand-text h1 { font-size: 1rem; font-weight: 800; letter-spacing: 0.3px; line-height: 1.2; }
+    .brand-text p { font-size: 0.78rem; color: #dbeafe; }
+
+    /* Card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-md);
+      padding: 28px;
+      margin: 20px auto;
+    }
+    .card-header-accent {
+      border-top: 5px solid var(--gold);
+    }
+
+    /* Landing Hero */
+    .hero {
+      max-width: 820px;
+      margin: 28px auto;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--gold-soft);
+      color: #856607;
+      border: 1px solid #ecd580;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+    .school-logo-wrap {
+      width: 112px;
+      height: 112px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      border: 4px solid var(--gold);
+      background: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(15, 35, 66, 0.2);
+    }
+    .school-logo-wrap img { width: 100%; height: 100%; object-fit: cover; }
+    .hero-school {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--navy-light);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .hero-title {
+      font-size: clamp(1.6rem, 4vw, 2.3rem);
+      font-weight: 900;
+      color: var(--navy-dark);
+      margin: 8px 0 6px;
+      line-height: 1.2;
+    }
+    .hero-sub {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      margin-bottom: 22px;
+    }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin: 22px 0 28px;
+      text-align: left;
+    }
+    .meta-item {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--navy);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .meta-item span { display: block; font-size: 0.74rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700; }
+    .meta-item strong { font-size: 0.94rem; color: var(--navy-dark); }
+
+    .logo-upload-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      color: var(--navy-light);
+      cursor: pointer;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px dashed var(--border);
+      background: #f8fafc;
+      margin-bottom: 16px;
+    }
+    .logo-upload-label:hover { border-color: var(--gold); background: var(--gold-soft); }
+
+    /* Forms */
+    .form-group { margin-bottom: 18px; }
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--navy-dark);
+      margin-bottom: 6px;
+    }
+    .form-control {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-family: var(--font);
+      font-size: 1rem;
+      color: var(--text);
+      background: var(--white);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .form-control:focus {
+      outline: none;
+      border-color: var(--navy-light);
+      box-shadow: 0 0 0 3px rgba(26, 54, 93, 0.14);
+    }
+    textarea.form-control { min-height: 190px; resize: vertical; line-height: 1.65; }
+
+    /* Instructions */
+    .rules-list { list-style: none; display: grid; gap: 10px; margin: 18px 0 26px; }
+    .rules-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .rule-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: var(--gold);
+      font-weight: 800;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Exam Layout */
+    .exam-status {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+    .pill-timer {
+      background: var(--gold);
+      color: var(--navy-dark);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.96rem;
+    }
+    .pill-timer.danger {
+      background: var(--danger);
+      color: var(--white);
+      animation: pulse 1s infinite;
+    }
+    .pill-progress {
+      background: rgba(255, 255, 255, 0.14);
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.7; } }
+
+    .exam-layout {
+      display: grid;
+      grid-template-columns: 1fr 290px;
+      gap: 20px;
+      align-items: start;
+      margin-top: 14px;
+    }
+    @media (max-width: 900px) {
+      .exam-layout { grid-template-columns: 1fr; }
+    }
+
+    .question-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    .q-badge {
+      background: var(--navy);
+      color: var(--gold);
+      padding: 5px 12px;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 0.85rem;
+    }
+    .q-type {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--navy-light);
+      background: #e6eef8;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .question-text {
+      font-size: 1.08rem;
+      font-weight: 600;
+      color: var(--navy-dark);
+      margin-bottom: 20px;
+      white-space: pre-line;
+    }
+    .options-list { display: grid; gap: 12px; }
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 14px 16px;
+      background: var(--white);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      cursor: pointer;
+      font-family: var(--font);
+      font-size: 0.98rem;
+      color: var(--text);
+      transition: all 0.16s ease;
+    }
+    .option-btn:hover { border-color: var(--navy-light); background: #f8fbff; }
+    .option-btn.selected {
+      border-color: var(--navy);
+      background: #eef4fc;
+      box-shadow: 0 0 0 2px rgba(15, 35, 66, 0.12);
+    }
+    .option-key {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: #eef2f7;
+      color: var(--navy);
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .option-btn.selected .option-key {
+      background: var(--navy);
+      color: var(--gold);
+    }
+
+    .essay-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 8px;
+    }
+
+    .exam-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Navigation Sidebar */
+    .nav-panel {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+      position: sticky;
+      top: 88px;
+    }
+    .nav-panel h3 {
+      font-size: 0.95rem;
+      color: var(--navy-dark);
+      margin-bottom: 10px;
+    }
+    .nav-group-label {
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin: 12px 0 8px;
+      letter-spacing: 0.5px;
+    }
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+    }
+    .nav-num {
+      height: 38px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: var(--white);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .nav-num:hover { border-color: var(--navy); }
+    .nav-num.answered {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: var(--success);
+    }
+    .nav-num.active {
+      background: var(--navy);
+      border-color: var(--gold);
+      color: var(--gold);
+      box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.45);
+    }
+    .legend {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .legend span { display: inline-flex; align-items: center; gap: 5px; }
+    .dot { width: 12px; height: 12px; border-radius: 3px; border: 1px solid var(--border); display: inline-block; }
+    .dot.active { background: var(--navy); border-color: var(--gold); }
+    .dot.answered { background: var(--success-bg); border-color: var(--success); }
+
+    /* Tabs (Teacher Dashboard) */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      border-bottom: 2px solid var(--border);
+      margin-bottom: 20px;
+    }
+    .tab-btn {
+      padding: 10px 18px;
+      border: none;
+      background: transparent;
+      font-family: var(--font);
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      margin-bottom: -2px;
+    }
+    .tab-btn.active {
+      color: var(--navy-dark);
+      border-bottom-color: var(--gold);
+    }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    th, td {
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: middle;
+    }
+    th {
+      background: var(--navy);
+      color: var(--white);
+      font-weight: 700;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+    tr:nth-child(even) td { background: #f8fafc; }
+    .status-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .status-done { background: var(--success-bg); color: var(--success); }
+    .status-wait { background: var(--warning-bg); color: var(--warning); }
+
+    /* Alerts & Boxes */
+    .alert {
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      margin-bottom: 16px;
+      border: 1px solid transparent;
+    }
+    .alert-info { background: #eff6ff; border-color: #bfdbfe; color: #1e3a8a; }
+    .alert-warning { background: var(--warning-bg); border-color: #fcd34d; color: #92400e; }
+    .alert-success { background: var(--success-bg); border-color: #86efac; color: #166534; }
+    .alert-danger { background: var(--danger-bg); border-color: #fca5a5; color: #991b1b; }
+
+    /* Essay Correction Box */
+    .grade-card {
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--navy);
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 16px;
+      background: #fcfdff;
+    }
+    .rubric-btns { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+    .rubric-btn {
+      padding: 7px 13px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: var(--white);
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--navy);
+    }
+    .rubric-btn.active {
+      background: var(--navy);
+      color: var(--gold);
+      border-color: var(--gold);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 25, 48, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal {
+      background: var(--white);
+      border-radius: var(--radius);
+      border-top: 5px solid var(--gold);
+      width: 100%;
+      max-width: 480px;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
+    }
+    .modal h3 { color: var(--navy-dark); margin-bottom: 10px; font-size: 1.2rem; }
+    .modal p { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 16px; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--navy-dark);
+      color: var(--white);
+      border-left: 4px solid var(--gold);
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      z-index: 120;
+    }
+
+    /* Print Styles */
+    .print-only { display: none; }
+    @media print {
+      body { background: #fff; color: #000; }
+      .topbar, .no-print, .tabs, .btn, .modal-backdrop, .toast { display: none !important; }
+      .card { border: none; box-shadow: none; padding: 0; margin: 0; }
+      .print-only { display: block; margin-bottom: 16px; border-bottom: 2px solid #0f2342; padding-bottom: 10px; }
+      th { background: #0f2342 !important; color: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP HEADER -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo" id="headerLogoBox"></div>
+        <div class="brand-text">
+          <h1>ASAS BAHASA INDONESIA</h1>
+          <p>SMA Negeri 29 Maluku Tengah &bull; Kelas XI Fase F</p>
+        </div>
+      </div>
+
+      <!-- Status saat ujian berlangsung -->
+      <div class="exam-status hidden" id="examHeaderStatus">
+        <span class="pill pill-progress" id="headerStudentInfo">Peserta Didik</span>
+        <span class="pill pill-progress" id="headerProgress">0 / 20 Terjawab</span>
+        <span class="pill pill-timer" id="headerTimer">90:00</span>
+      </div>
+
+      <!-- Tombol Dashboard Guru di luar mode ujian -->
+      <div id="headerTeacherBtnWrap">
+        <button class="btn btn-gold btn-sm" onclick="openTeacherLogin()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          Dashboard Guru
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- 1. HALAMAN PEMBUKA -->
+    <section id="viewLanding" class="card card-header-accent hero">
+      <div class="hero-badge">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+        Kurikulum Merdeka &bull; Sistem Web Offline
+      </div>
+
+      <div class="school-logo-wrap" id="heroLogoBox"></div>
+      <div>
+        <label class="logo-upload-label" for="logoFileInput">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          Ganti / Unggah Logo Sekolah
+        </label>
+        <input type="file" id="logoFileInput" accept="image/*" class="hidden" />
+      </div>
+
+      <div class="hero-school">SMA Negeri 29 Maluku Tengah</div>
+      <h2 class="hero-title">ASESMEN SUMATIF AKHIR SEMESTER (ASAS)</h2>
+      <p class="hero-sub">Mata Pelajaran <strong>Bahasa Indonesia</strong> &bull; Materi: <strong>Karya Ilmiah</strong></p>
+
+      <div class="meta-grid">
+        <div class="meta-item"><span>Kelas / Fase</span><strong>XI / Fase F</strong></div>
+        <div class="meta-item"><span>Guru Mata Pelajaran</span><strong>Irma Watty, S.Pd.</strong></div>
+        <div class="meta-item"><span>Jumlah Soal</span><strong>20 Soal (15 PG, 5 Esai)</strong></div>
+        <div class="meta-item"><span>Waktu Pengerjaan</span><strong>90 Menit</strong></div>
+      </div>
+
+      <div id="resumeBanner" class="alert alert-warning hidden">
+        Ditemukan sesi pengerjaan sebelumnya yang belum selesai. Anda dapat melanjutkan pengerjaan tersebut.
+      </div>
+
+      <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+        <button class="btn btn-primary" onclick="startFlow()" style="padding:14px 32px; font-size:1.05rem;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          MULAI ASESMEN
+        </button>
+        <button class="btn btn-outline hidden" id="btnResumeExam" onclick="resumeSavedExam()">
+          Lanjutkan Sesi Sebelumnya
+        </button>
+      </div>
+
+      <p style="margin-top:20px; font-size:0.82rem; color:var(--text-muted);">
+        Aplikasi berjalan 100% offline. Jawaban tersimpan otomatis di perangkat Anda selama pengerjaan berlangsung.
+      </p>
+    </section>
+
+    <!-- 2. HALAMAN IDENTITAS PESERTA DIDIK -->
+    <section id="viewIdentity" class="card card-header-accent hidden" style="max-width:600px;">
+      <h2 style="color:var(--navy-dark); margin-bottom:6px;">Identitas Peserta Didik</h2>
+      <p style="color:var(--text-muted); font-size:0.93rem; margin-bottom:20px;">
+        Lengkapi identitas Anda dengan benar sebelum melanjutkan ke petunjuk pengerjaan.
+      </p>
+
+      <div id="identityError" class="alert alert-danger hidden"></div>
+
+      <div class="form-group">
+        <label for="inputNama">Nama Lengkap *</label>
+        <input type="text" id="inputNama" class="form-control" placeholder="Contoh: Ahmad Pratama" />
+      </div>
+      <div class="form-group">
+        <label for="inputKelas">Kelas *</label>
+        <select id="inputKelas" class="form-control">
+          <option value="">-- Pilih Kelas --</option>
+          <option value="XI-1">XI-1</option>
+          <option value="XI-2">XI-2</option>
+          <option value="XI-3">XI-3</option>
+          <option value="XI-4">XI-4</option>
+          <option value="XI-A">XI-A</option>
+          <option value="XI-B">XI-B</option>
+          <option value="XI-C">XI-C</option>
+          <option value="XI-D">XI-D</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="inputAbsen">Nomor Absen *</label>
+        <input type="number" id="inputAbsen" class="form-control" min="1" max="60" placeholder="Contoh: 12" />
+      </div>
+
+      <div style="display:flex; justify-content:space-between; gap:12px; margin-top:24px;">
+        <button class="btn btn-outline" onclick="showView('viewLanding')">KEMBALI</button>
+        <button class="btn btn-primary" onclick="submitIdentity()">LANJUTKAN</button>
+      </div>
+    </section>
+
+    <!-- 3. HALAMAN PETUNJUK PENGERJAAN -->
+    <section id="viewInstructions" class="card card-header-accent hidden" style="max-width:720px;">
+      <h2 style="color:var(--navy-dark); margin-bottom:6px;">Petunjuk Pengerjaan ASAS</h2>
+      <p style="color:var(--text-muted); font-size:0.93rem;">
+        Bacalah seluruh petunjuk berikut sebelum memulai waktu pengerjaan 90 menit.
+      </p>
+
+      <ul class="rules-list">
+        <li><span class="rule-num">1</span><span>Bacalah soal dengan teliti.</span></li>
+        <li><span class="rule-num">2</span><span>Pilih satu jawaban yang paling tepat untuk pilihan ganda.</span></li>
+        <li><span class="rule-num">3</span><span>Jawablah soal esai dengan jelas dan lengkap.</span></li>
+        <li><span class="rule-num">4</span><span>Kerjakan secara mandiri.</span></li>
+        <li><span class="rule-num">5</span><span>Periksa kembali jawaban sebelum dikumpulkan.</span></li>
+        <li><span class="rule-num">6</span><span>Waktu pengerjaan adalah <strong>90 menit</strong>.</span></li>
+        <li><span class="rule-num">7</span><span>Setelah selesai, tekan tombol <strong>KUMPULKAN JAWABAN</strong>.</span></li>
+      </ul>
+
+      <div class="alert alert-info">
+        <strong>Peserta:</strong> <span id="instNama"></span> &bull; <strong>Kelas:</strong> <span id="instKelas"></span> &bull; <strong>No. Absen:</strong> <span id="instAbsen"></span>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; gap:12px;">
+        <button class="btn btn-outline" onclick="showView('viewIdentity')">KEMBALI</button>
+        <button class="btn btn-gold" onclick="startExamNow()">MULAI MENGERJAKAN</button>
+      </div>
+    </section>
+
+    <!-- 4. HALAMAN PENGERJAAN SOAL -->
+    <section id="viewExam" class="hidden">
+      <div class="exam-layout">
+        <!-- Area Soal -->
+        <div class="card card-header-accent" style="margin:0;">
+          <div class="question-meta">
+            <span class="q-badge" id="qNumberBadge">Soal 1 dari 20</span>
+            <span class="q-type" id="qTypeBadge">Pilihan Ganda</span>
+          </div>
+
+          <div class="question-text" id="qText"></div>
+
+          <!-- Pilihan Ganda -->
+          <div id="pgContainer" class="options-list"></div>
+
+          <!-- Esai -->
+          <div id="essayContainer" class="hidden">
+            <textarea id="essayInput" class="form-control" placeholder="Tuliskan jawaban Anda secara jelas, lengkap, dan menggunakan bahasa Indonesia baku di sini..."></textarea>
+            <div class="essay-meta">
+              <span id="essaySaveStatus">Tersimpan otomatis</span>
+              <span id="essayCounter">0 kata &bull; 0 karakter</span>
+            </div>
+          </div>
+
+          <div class="exam-actions">
+            <button class="btn btn-outline" id="btnPrev" onclick="navigateQuestion(-1)">
+              &larr; Sebelumnya
+            </button>
+            <button class="btn btn-primary" id="btnNext" onclick="navigateQuestion(1)">
+              Berikutnya &rarr;
+            </button>
+            <button class="btn btn-success" id="btnSubmitExam" onclick="confirmSubmitExam()">
+              KUMPULKAN JAWABAN
+            </button>
+          </div>
+        </div>
+
+        <!-- Panel Navigasi Nomor -->
+        <aside class="nav-panel">
+          <h3>Navigasi Soal</h3>
+          <div class="nav-group-label">Pilihan Ganda (1–15)</div>
+          <div class="nav-grid" id="navGridPG"></div>
+
+          <div class="nav-group-label">Esai (16–20)</div>
+          <div class="nav-grid" id="navGridEssay"></div>
+
+          <div class="legend">
+            <span><i class="dot active"></i> Aktif</span>
+            <span><i class="dot answered"></i> Dijawab</span>
+            <span><i class="dot"></i> Belum</span>
+          </div>
+
+          <button class="btn btn-gold" style="width:100%; margin-top:16px;" onclick="confirmSubmitExam()">
+            KUMPULKAN JAWABAN
+          </button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 5. HALAMAN SELESAI -->
+    <section id="viewFinished" class="card card-header-accent hidden" style="max-width:680px; text-align:center;">
+      <div style="width:76px; height:76px; border-radius:50%; background:var(--success-bg); color:var(--success); display:flex; align-items:center; justify-content:center; margin:0 auto 14px;">
+        <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+      <h2 style="color:var(--navy-dark); margin-bottom:8px;">Asesmen Telah Dikumpulkan!</h2>
+      <p style="color:var(--text-muted); margin-bottom:18px;">
+        Terima kasih telah menyelesaikan ASAS Bahasa Indonesia Kelas XI Fase F materi Karya Ilmiah.
+      </p>
+
+      <div class="meta-grid" style="text-align:left; margin:16px 0;">
+        <div class="meta-item"><span>Nama Lengkap</span><strong id="doneNama">-</strong></div>
+        <div class="meta-item"><span>Kelas / No. Absen</span><strong id="doneKelasAbsen">-</strong></div>
+        <div class="meta-item"><span>Status Penilaian</span><strong style="color:var(--warning);">Menunggu Koreksi Esai oleh Guru</strong></div>
+        <div class="meta-item"><span>Waktu Pengumpulan</span><strong id="doneTime">-</strong></div>
+      </div>
+
+      <div class="alert alert-warning" style="text-align:left;">
+        <strong>Penting:</strong> Silakan tekan tombol <strong>UNDUH HASIL ASESMEN (JSON)</strong> di bawah ini, lalu kirimkan file tersebut kepada guru mata pelajaran (<strong>Irma Watty, S.Pd.</strong>) untuk dikoreksi.
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:10px; align-items:center; margin-top:20px;">
+        <button class="btn btn-gold" style="padding:14px 28px; font-size:1rem;" onclick="downloadStudentResultJSON()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          UNDUH HASIL ASESMEN (JSON)
+        </button>
+        <button class="btn btn-outline btn-sm" onclick="confirmNewStudentSession()">
+          Kembali ke Halaman Awal / Sesi Siswa Baru
+        </button>
+      </div>
+    </section>
+
+    <!-- 6. DASHBOARD KHUSUS GURU -->
+    <section id="viewTeacher" class="card card-header-accent hidden">
+      <div class="print-only">
+        <h2>REKAP NILAI ASESMEN SUMATIF AKHIR SEMESTER (ASAS)</h2>
+        <p>SMA Negeri 29 Maluku Tengah | Mata Pelajaran: Bahasa Indonesia | Materi: Karya Ilmiah | Kelas XI Fase F | Guru: Irma Watty, S.Pd.</p>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:18px;" class="no-print">
+        <div>
+          <h2 style="color:var(--navy-dark);">Dashboard Khusus Guru</h2>
+          <p style="font-size:0.88rem; color:var(--text-muted);">Irma Watty, S.Pd. &bull; SMA Negeri 29 Maluku Tengah</p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-outline btn-sm" onclick="openChangePasswordModal()">Ubah Sandi</button>
+          <button class="btn btn-danger btn-sm" onclick="logoutTeacher()">Keluar Dashboard</button>
+        </div>
+      </div>
+
+      <div class="tabs no-print">
+        <button class="tab-btn active" id="tabBtnRekap" onclick="switchTeacherTab('rekap')">Rekap Nilai & Peserta</button>
+        <button class="tab-btn" id="tabBtnKoreksi" onclick="switchTeacherTab('koreksi')">Koreksi Jawaban Esai</button>
+        <button class="tab-btn" id="tabBtnKunci" onclick="switchTeacherTab('kunci')">Kunci & Pedoman Penilaian</button>
+      </div>
+
+      <!-- TAB 1: REKAP NILAI -->
+      <div id="tabRekap">
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:16px;" class="no-print">
+          <label class="btn btn-primary btn-sm" style="cursor:pointer;">
+            Impor File JSON Siswa (Bisa Banyak)
+            <input type="file" id="importJsonInput" accept=".json" multiple class="hidden" />
+          </label>
+          <button class="btn btn-gold btn-sm" onclick="exportRekapCSV()">Unduh Rekap CSV</button>
+          <button class="btn btn-outline btn-sm" onclick="exportBackupJSON()">Backup Semua Data (JSON)</button>
+          <button class="btn btn-outline btn-sm" onclick="window.print()">Cetak Rekap</button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>No</th>
+                <th>Nama Lengkap</th>
+                <th>Kelas</th>
+                <th>No. Absen</th>
+                <th>Skor PG (/60)</th>
+                <th>Skor Esai (/40)</th>
+                <th>Nilai Akhir (/100)</th>
+                <th>Status</th>
+                <th class="no-print">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="rekapTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 2: KOREKSI ESAI -->
+      <div id="tabKoreksi" class="hidden no-print">
+        <div class="form-group" style="max-width:420px;">
+          <label for="selectStudentGrade">Pilih Peserta Didik untuk Dikoreksi:</label>
+          <select id="selectStudentGrade" class="form-control" onchange="renderGradingDetail()"></select>
+        </div>
+        <div id="gradingDetailContainer"></div>
+      </div>
+
+      <!-- TAB 3: KUNCI JAWABAN & PEDOMAN -->
+      <div id="tabKunci" class="hidden no-print">
+        <h3 style="color:var(--navy-dark); margin-bottom:10px;">A. Kunci Jawaban Pilihan Ganda (1–15)</h3>
+        <div id="answerKeyPG" style="margin-bottom:26px;"></div>
+
+        <h3 style="color:var(--navy-dark); margin-bottom:10px;">B. Pedoman Jawaban & Rubrik Esai (16–20)</h3>
+        <div class="alert alert-info">
+          <strong>Rubrik Penilaian Esai (Skor Maksimal 8 per soal, Total 40):</strong><br/>
+          Skor <strong>8</strong>: Jawaban benar, lengkap, dan sesuai konsep &bull;
+          Skor <strong>6</strong>: Jawaban benar tetapi kurang lengkap &bull;
+          Skor <strong>4</strong>: Jawaban sebagian benar &bull;
+          Skor <strong>2</strong>: Jawaban kurang tepat &bull;
+          Skor <strong>0</strong>: Tidak menjawab atau tidak sesuai.
+        </div>
+        <div id="answerKeyEssay"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL LOGIN GURU -->
+  <div id="modalLogin" class="modal-backdrop hidden">
+    <div class="modal">
+      <h3>Login Dashboard Guru</h3>
+      <p>Masukkan kata sandi khusus guru untuk mengakses rekap nilai, koreksi esai, dan kunci jawaban.</p>
+      <div id="loginError" class="alert alert-danger hidden"></div>
+      <div class="form-group">
+        <label for="teacherPassInput">Kata Sandi</label>
+        <input type="password" id="teacherPassInput" class="form-control" placeholder="Masukkan kata sandi guru" />
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-outline" onclick="closeModal('modalLogin')">Batal</button>
+        <button class="btn btn-primary" onclick="verifyTeacherLogin()">Masuk</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL UBAH SANDI -->
+  <div id="modalChangePass" class="modal-backdrop hidden">
+    <div class="modal">
+      <h3>Ubah Kata Sandi Dashboard Guru</h3>
+      <div class="form-group">
+        <label for="newTeacherPass">Kata Sandi Baru (minimal 4 karakter)</label>
+        <input type="password" id="newTeacherPass" class="form-control" placeholder="Masukkan kata sandi baru" />
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-outline" onclick="closeModal('modalChangePass')">Batal</button>
+        <button class="btn btn-primary" onclick="saveNewTeacherPassword()">Simpan Sandi</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL KONFIRMASI UMUM -->
+  <div id="modalConfirm" class="modal-backdrop hidden">
+    <div class="modal">
+      <h3 id="confirmTitle">Konfirmasi</h3>
+      <p id="confirmMessage"></p>
+      <div class="modal-actions">
+        <button class="btn btn-outline" onclick="closeModal('modalConfirm')">Batal</button>
+        <button class="btn btn-primary" id="confirmOkBtn">Ya, Lanjutkan</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    /* =====================================================================
+       DATA KONSTANTA & BANK SOAL (TEPAT 20 SOAL, 3 TUJUAN PEMBELAJARAN)
+       ===================================================================== */
+    const APP_CONFIG = {
+      school: "SMA Negeri 29 Maluku Tengah",
+      subject: "Bahasa Indonesia",
+      topic: "Karya Ilmiah",
+      grade: "XI Fase F",
+      teacher: "Irma Watty, S.Pd.",
+      durationMinutes: 90,
+      defaultTeacherPassword: "guru2026"
+    };
+
+    const KEYS = {
+      LOGO: "asas_bindo_logo_v1",
+      SESSION: "asas_bindo_active_session_v1",
+      LAST_RESULT: "asas_bindo_last_result_v1",
+      SUBMISSIONS: "asas_bindo_teacher_submissions_v1",
+      TEACHER_PASS: "asas_bindo_teacher_pass_v1"
+    };
+
+    const DEFAULT_LOGO_SVG = `
+      <svg viewBox="0 0 100 100" width="82%" height="82%" xmlns="http://www.w3.org/2000/svg">
+        <path d="M50 8 L88 22 V52 C88 73 70 86 50 94 C30 86 12 73 12 52 V22 Z" fill="#1a365d" stroke="#d4af37" stroke-width="4"/>
+        <path d="M28 58 Q50 48 72 58 V36 Q50 26 28 36 Z" fill="#ffffff"/>
+        <line x1="50" y1="31" x2="50" y2="53" stroke="#0f2342" stroke-width="2.5"/>
+        <circle cx="50" cy="23" r="5" fill="#d4af37"/>
+        <text x="50" y="76" text-anchor="middle" fill="#d4af37" font-size="11" font-weight="bold" font-family="sans-serif">SMAN 29</text>
+      </svg>
+    `;
+
+    // 15 Soal Pilihan Ganda + 5 Soal Esai
+    const QUESTIONS = [
+      // === PG 1-5: Pengertian & Karakteristik Karya Ilmiah ===
+      {
+        id: 1, type: "pg", tp: "Pengertian & Karakteristik", level: "Mudah", key: "C",
+        text: "Berdasarkan konsepnya, pengertian karya ilmiah yang paling tepat adalah ....",
+        options: {
+          A: "Tulisan fiktif yang disusun berdasarkan imajinasi penulis untuk menghibur pembaca",
+          B: "Catatan harian pribadi mengenai pengalaman perjalanan wisata ke Pulau Seram",
+          C: "Tulisan yang disusun berdasarkan pengamatan dan fakta secara sistematis serta dapat dipertanggungjawabkan secara keilmuan",
+          D: "Karangan bebas berisi pendapat pribadi tanpa perlu didukung data yang akurat",
+          E: "Teks promosi produk daerah yang bertujuan memengaruhi masyarakat agar membeli"
+        }
+      },
+      {
+        id: 2, type: "pg", tp: "Pengertian & Karakteristik", level: "Mudah", key: "A",
+        text: "Seorang siswa SMA Negeri 29 Maluku Tengah menulis hasil pengamatan tentang jumlah panen cengkih di kebun masyarakat sesuai angka dan fakta sebenarnya di lapangan tanpa menambahkan opini pribadi. Hal tersebut mencerminkan ciri utama karya ilmiah, yaitu ....",
+        options: {
+          A: "Objektif",
+          B: "Imajinatif",
+          C: "Subjektif",
+          D: "Persuasif",
+          E: "Emosional"
+        }
+      },
+      {
+        id: 3, type: "pg", tp: "Pengertian & Karakteristik", level: "Sedang", key: "E",
+        text: "Dalam sebuah laporan pengamatan mengenai kebersihan lingkungan sekolah di SMA Negeri 29 Maluku Tengah, penulis menyajikan fakta nyata yang terlihat di halaman kelas serta menyimpulkannya dengan penalaran yang masuk akal. Karakteristik karya ilmiah yang tampak pada laporan tersebut adalah ....",
+        options: {
+          A: "Fiktif dan menghibur",
+          B: "Emosional dan subjektif",
+          C: "Puitis dan imajinatif",
+          D: "Bebas dan tanpa dasar",
+          E: "Logis dan empiris"
+        }
+      },
+      {
+        id: 4, type: "pg", tp: "Pengertian & Karakteristik", level: "Sedang", key: "B",
+        text: "Mengapa sebuah karya ilmiah tidak boleh disusun berdasarkan prasangka atau perasaan pribadi penulis?",
+        options: {
+          A: "Karena karya ilmiah hanya boleh dibaca oleh kalangan tertentu",
+          B: "Karena karya ilmiah menuntut sifat faktual dan objektif agar kebenarannya dapat diuji dan dipercaya",
+          C: "Karena perasaan pribadi membuat tulisan menjadi terlalu pendek",
+          D: "Karena prasangka hanya cocok untuk laporan kegiatan OSIS",
+          E: "Karena penulis karya ilmiah dilarang mengamati lingkungan sekitar"
+        }
+      },
+      {
+        id: 5, type: "pg", tp: "Pengertian & Karakteristik", level: "Sulit", key: "D",
+        text: "Cermati kasus berikut! Seorang siswa kelas XI membuat tulisan mengenai 'Menurunnya Minat Membaca di Perpustakaan Sekolah'. Namun, ia hanya mengandalkan keluhan satu orang temannya tanpa melakukan pengamatan langsung atau mengumpulkan bukti nyata. Karakteristik karya ilmiah yang dilanggar oleh siswa tersebut adalah ....",
+        options: {
+          A: "Estetis dan imajinatif",
+          B: "Kreatif dan menghibur",
+          C: "Puitis dan ekspresif",
+          D: "Objektif dan faktual berdasarkan bukti nyata",
+          E: "Persuasif dan mengajak"
+        }
+      },
+
+      // === PG 6-10: Tujuan, Fungsi, & Manfaat Karya Ilmiah ===
+      {
+        id: 6, type: "pg", tp: "Tujuan, Fungsi, & Manfaat", level: "Mudah", key: "B",
+        text: "Tujuan utama penulisan karya ilmiah adalah ....",
+        options: {
+          A: "Menghibur pembaca melalui alur cerita yang menegangkan",
+          B: "Menyampaikan gagasan atau informasi berbasis fakta serta memberikan solusi atas suatu permasalahan",
+          C: "Mengekspresikan perasaan sedih atau bahagia penulis melalui bahasa kiasan",
+          D: "Memengaruhi pembaca agar menyukai hobi tertentu penulis",
+          E: "Mendokumentasikan kisah legenda daerah secara turun-temurun"
+        }
+      },
+      {
+        id: 7, type: "pg", tp: "Tujuan, Fungsi, & Manfaat", level: "Mudah", key: "D",
+        text: "Bagi peserta didik kelas XI, salah satu fungsi edukatif dari kegiatan menulis karya ilmiah adalah ....",
+        options: {
+          A: "Menghasilkan cerita rakyat baru untuk pementasan drama",
+          B: "Menghindari tugas membaca buku di perpustakaan",
+          C: "Melatih kemampuan berkhayal agar mudah membuat puisi",
+          D: "Melatih cara berpikir kritis, teliti, dan bertanggung jawab dalam memahami suatu masalah",
+          E: "Mengisi waktu luang dengan menuliskan opini di media sosial"
+        }
+      },
+      {
+        id: 8, type: "pg", tp: "Tujuan, Fungsi, & Manfaat", level: "Sedang", key: "A",
+        text: "Seorang siswa menulis karya ilmiah mengenai pemanfaatan limbah kulit buah pala untuk dijadikan produk bernilai ekonomi di Maluku Tengah. Manfaat langsung tulisan tersebut bagi masyarakat sekitar adalah ....",
+        options: {
+          A: "Memberikan pengetahuan baru dan alternatif solusi pemanfaatan limbah lokal yang bermanfaat",
+          B: "Menyediakan bacaan hiburan sebelum tidur bagi warga desa",
+          C: "Menggantikan seluruh tradisi adat yang ada di masyarakat",
+          D: "Membatasi aktivitas warga dalam berkebun pala dan cengkih",
+          E: "Mendorong warga agar tidak lagi memanfaatkan hasil alam daerah"
+        }
+      },
+      {
+        id: 9, type: "pg", tp: "Tujuan, Fungsi, & Manfaat", level: "Sedang", key: "E",
+        text: "Dalam sebuah karya ilmiah tentang pengelolaan sampah plastik di pesisir pantai Maluku Tengah, terdapat penjelasan mengenai kondisi pencemaran saat ini sekaligus saran langkah penanganan yang tepat. Perbedaan fungsi informatif dan fungsi solutif pada karya ilmiah tersebut adalah ....",
+        options: {
+          A: "Informatif bertujuan menghibur, sedangkan solutif bertujuan menceritakan pengalaman pribadi",
+          B: "Informatif berisi opini bebas, sedangkan solutif berisi cerita imajinatif",
+          C: "Informatif mempromosikan wisata pantai, sedangkan solutif menilai keindahan alam",
+          D: "Informatif mengkritik masyarakat, sedangkan solutif menyalahkan pemerintah",
+          E: "Informatif menyampaikan fakta kondisi sampah secara jelas, sedangkan solutif menawarkan jalan keluar atas masalah sampah tersebut"
+        }
+      },
+      {
+        id: 10, type: "pg", tp: "Tujuan, Fungsi, & Manfaat", level: "Sulit", key: "C",
+        text: "Apabila kegiatan menulis karya ilmiah dibudayakan secara berkelanjutan di SMA Negeri 29 Maluku Tengah, manfaat jangka panjang yang paling tepat bagi peserta didik adalah ....",
+        options: {
+          A: "Peserta didik menjadi gemar menulis komentar subjektif di media sosial",
+          B: "Seluruh siswa hanya fokus pada pembuatan karya sastra fiktif",
+          C: "Terbentuknya budaya literasi yang kuat dan kemampuan berpikir kritis berbasis fakta dalam menghadapi persoalan sehari-hari",
+          D: "Berkurangnya minat peserta didik untuk berdiskusi di lingkungan sekolah",
+          E: "Peserta didik menjadi terbiasa menerima informasi tanpa memeriksa kebenarannya"
+        }
+      },
+
+      // === PG 11-15: Perbedaan Karya Ilmiah & Nonilmiah ===
+      {
+        id: 11, type: "pg", tp: "Perbedaan Ilmiah & Nonilmiah", level: "Mudah", key: "A",
+        text: "Pasangan contoh karya ilmiah dan karya tulis nonilmiah yang paling tepat di bawah ini adalah ....",
+        options: {
+          A: "Artikel hasil pengamatan ekosistem mangrove di pesisir Seram (ilmiah) dan cerpen tentang senja di pantai (nonilmiah)",
+          B: "Puisi tentang pohon cengkih (ilmiah) dan novel sejarah daerah (nonilmiah)",
+          C: "Dongeng asal-usul desa (ilmiah) dan laporan pengamatan kebersihan kelas (nonilmiah)",
+          D: "Cerita pengalaman liburan di Masohi (ilmiah) dan makalah tentang pangan sagu (nonilmiah)",
+          E: "Pantun nasihat belajar (ilmiah) dan drama legenda daerah (nonilmiah)"
+        }
+      },
+      {
+        id: 12, type: "pg", tp: "Perbedaan Ilmiah & Nonilmiah", level: "Mudah", key: "C",
+        text: "Perbedaan mendasar antara dasar penulisan karya ilmiah dan karya tulis nonilmiah terletak pada ....",
+        options: {
+          A: "Panjang atau pendeknya jumlah halaman yang ditulis",
+          B: "Ukuran kertas yang digunakan saat mencetak tulisan",
+          C: "Karya ilmiah berdasar pada fakta dan data objektif, sedangkan nonilmiah dapat berdasar pada imajinasi, emosi, atau opini subjektif",
+          D: "Karya ilmiah hanya ditulis oleh orang dewasa, sedangkan nonilmiah oleh pelajar",
+          E: "Karya ilmiah tidak memerlukan tema, sedangkan nonilmiah wajib bertema alam"
+        }
+      },
+      {
+        id: 13, type: "pg", tp: "Perbedaan Ilmiah & Nonilmiah", level: "Sedang", key: "D",
+        text: "Cermati dua penggalan teks berikut!\n\nTeks 1: \"Sagu merupakan sumber pangan lokal masyarakat Maluku Tengah yang mengandung karbohidrat tinggi dan dapat diolah menjadi berbagai makanan tradisional seperti papeda.\"\nTeks 2: \"Di bawah bayang rindang pohon sagu, hatiku menari menyambut aroma papeda hangat yang membangkitkan rindu masa kecil.\"\n\nBerdasarkan isinya, pernyataan yang tepat mengenai kedua teks tersebut adalah ....",
+        options: {
+          A: "Teks 1 nonilmiah karena menjelaskan makanan, Teks 2 ilmiah karena menggambarkan perasaan",
+          B: "Kedua teks merupakan karya ilmiah karena sama-sama membahas sagu",
+          C: "Kedua teks merupakan karya nonilmiah karena bertema budaya daerah",
+          D: "Teks 1 bersifat ilmiah karena faktual dan objektif, sedangkan Teks 2 bersifat nonilmiah karena imajinatif dan emosional",
+          E: "Teks 1 dan Teks 2 tidak memiliki perbedaan sifat kebenaran"
+        }
+      },
+      {
+        id: 14, type: "pg", tp: "Perbedaan Ilmiah & Nonilmiah", level: "Sedang", key: "B",
+        text: "Perbedaan tujuan penulisan antara sebuah makalah ilmiah mengenai pelestarian tari tradisional Maluku Tengah dengan sebuah dongeng atau legenda daerah adalah ....",
+        options: {
+          A: "Makalah bertujuan membuat pembaca tertawa, sedangkan dongeng bertujuan menyampaikan data lapangan",
+          B: "Makalah bertujuan menjelaskan fakta dan upaya pelestarian secara keilmuan, sedangkan dongeng bertujuan menghibur serta menyampaikan nilai moral melalui cerita imajinatif",
+          C: "Makalah bertujuan mengarang kisah baru, sedangkan dongeng bertujuan membuktikan kebenaran fakta",
+          D: "Makalah hanya untuk dibaca di rumah, sedangkan dongeng hanya untuk kepentingan akademik",
+          E: "Keduanya sama-sama bertujuan menyajikan hasil pengamatan objektif"
+        }
+      },
+      {
+        id: 15, type: "pg", tp: "Perbedaan Ilmiah & Nonilmiah", level: "Sulit", key: "E",
+        text: "Di media sosial sering dijumpai artikel opini pribadi yang membahas persoalan lalu lintas di Kota Masohi. Mengapa artikel opini pribadi tersebut belum tentu dapat dikategorikan sebagai karya ilmiah murni?",
+        options: {
+          A: "Karena semua tulisan yang tayang di media sosial pasti salah",
+          B: "Karena karya ilmiah tidak boleh membahas persoalan kehidupan sehari-hari",
+          C: "Karena artikel opini terlalu panjang untuk dibaca oleh masyarakat",
+          D: "Karena karya ilmiah hanya membahas benda-benda di laboratorium",
+          E: "Karena artikel opini umumnya bersifat subjektif berdasarkan sudut pandang pribadi dan tidak selalu didukung bukti pengamatan yang dapat diuji secara objektif"
+        }
+      },
+
+      // === ESAI 16-20 ===
+      {
+        id: 16, type: "essay", tp: "Pengertian & Karakteristik", level: "Mudah",
+        text: "Jelaskan pengertian karya ilmiah menurut pemahaman Anda dan sebutkan dua karakteristik utamanya beserta contoh penerapannya di lingkungan sekolah!",
+        guide: "Pengertian: Karya tulis yang disusun berdasarkan fakta/pengamatan sistematis dan dapat dipertanggungjawabkan secara keilmuan. Dua karakteristik utama: objektif, faktual, logis, atau empiris. Contoh di sekolah: melaporkan kondisi kebersihan kelas, minat baca di perpustakaan SMA Negeri 29 Maluku Tengah, dll. sesuai fakta sebenarnya."
+      },
+      {
+        id: 17, type: "essay", tp: "Pengertian & Karakteristik", level: "Sedang",
+        text: "Mengapa seorang penulis karya ilmiah harus bersikap objektif dan tidak boleh memasukkan perasaan pribadi? Berikan contoh kasus yang terjadi di masyarakat Maluku Tengah!",
+        guide: "Alasan: Agar informasi/hasil pengamatan sesuai kenyataan, tidak menyesatkan pembaca, dan kebenarannya dapat dipertanggungjawabkan. Contoh kasus di Maluku Tengah: menulis laporan hasil panen pala/cengkih atau kondisi kebersihan pantai sesuai fakta di lapangan tanpa melebih-lebihkan atau menutupi kekurangan karena alasan suka/tidak suka."
+      },
+      {
+        id: 18, type: "essay", tp: "Tujuan, Fungsi, & Manfaat", level: "Sedang",
+        text: "Jelaskan tujuan dan minimal dua manfaat penulisan karya ilmiah bagi diri sendiri sebagai peserta didik SMA Negeri 29 Maluku Tengah maupun bagi masyarakat sekitar!",
+        guide: "Tujuan: Menyampaikan informasi berbasis fakta dan menawarkan solusi atas suatu masalah. Manfaat bagi siswa: melatih berpikir kritis, meningkatkan budaya literasi, melatih kejujuran/tanggung jawab ilmiah. Manfaat bagi masyarakat: memberikan pengetahuan baru dan solusi nyata (mis. pengolahan limbah pala/cengkih, pelestarian pantai, dll.)."
+      },
+      {
+        id: 19, type: "essay", tp: "Perbedaan Ilmiah & Nonilmiah", level: "Sulit",
+        text: "Bandingkan karya ilmiah dengan karya tulis nonilmiah berdasarkan tiga aspek (dasar penulisan, sifat kebenaran, dan tujuan penulisan) dalam bentuk penjelasan yang jelas!",
+        guide: "1) Dasar penulisan: ilmiah berdasar fakta/data objektif; nonilmiah dapat berdasar imajinasi, emosi, atau opini pribadi. 2) Sifat kebenaran: ilmiah objektif dan dapat diuji; nonilmiah subjektif/imajinatif. 3) Tujuan penulisan: ilmiah menyampaikan informasi faktual & solusi; nonilmiah menghibur, mengekspresikan perasaan, atau menyampaikan pesan moral."
+      },
+      {
+        id: 20, type: "essay", tp: "Perbedaan Ilmiah & Nonilmiah", level: "Sedang",
+        text: "Berikan satu contoh topik mengenai lingkungan atau budaya di Maluku Tengah, lalu jelaskan bagaimana topik tersebut akan disajikan jika ditulis sebagai karya ilmiah dan bagaimana jika ditulis sebagai karya tulis nonilmiah!",
+        guide: "Contoh topik bebas terkait Maluku Tengah (mis. sagu, cengkih, pala, pantai di Seram, tari tradisional, kebersihan pesisir). Penyajian ilmiah: fokus pada fakta nyata, objektif, dan informasi yang dapat dipertanggungjawabkan. Penyajian nonilmiah: disajikan dalam bentuk cerpen/puisi/opini pribadi yang menggunakan imajinasi, emosi, atau pengalaman subjektif."
+      }
+    ];
+
+    /* =====================================================================
+       STATE APLIKASI
+       ===================================================================== */
+    let activeSession = null;
+    let currentIndex = 0;
+    let timerInterval = null;
+    let confirmCallback = null;
+
+    /* =====================================================================
+       INISIALISASI
+       ===================================================================== */
+    window.addEventListener("DOMContentLoaded", () => {
+      renderLogos();
+      checkSavedSessionOnLanding();
+      renderAnswerKeyTab();
+
+      document.getElementById("logoFileInput").addEventListener("change", handleLogoUpload);
+      document.getElementById("essayInput").addEventListener("input", handleEssayInput);
+      document.getElementById("importJsonInput").addEventListener("change", handleImportJSONFiles);
+      document.getElementById("teacherPassInput").addEventListener("keydown", (e) => {
+        if (e.key === "Enter") verifyTeacherLogin();
+      });
+    });
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.remove("hidden");
+      setTimeout(() => t.classList.add("hidden"), 3000);
+    }
+
+    function showView(viewId) {
+      ["viewLanding", "viewIdentity", "viewInstructions", "viewExam", "viewFinished", "viewTeacher"]
+        .forEach(id => document.getElementById(id).classList.add("hidden"));
+      document.getElementById(viewId).classList.remove("hidden");
+
+      const inExam = viewId === "viewExam";
+      document.getElementById("examHeaderStatus").classList.toggle("hidden", !inExam);
+      document.getElementById("headerTeacherBtnWrap").classList.toggle("hidden", inExam || viewId === "viewTeacher");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openModal(id) { document.getElementById(id).classList.remove("hidden"); }
+    function closeModal(id) { document.getElementById(id).classList.add("hidden"); }
+
+    function askConfirm(title, message, onOk) {
+      document.getElementById("confirmTitle").textContent = title;
+      document.getElementById("confirmMessage").textContent = message;
+      confirmCallback = onOk;
+      document.getElementById("confirmOkBtn").onclick = () => {
+        closeModal("modalConfirm");
+        if (typeof confirmCallback === "function") confirmCallback();
+      };
+      openModal("modalConfirm");
+    }
+
+    /* =====================================================================
+       LOGO SEKOLAH (LOKAL / LOCALSTORAGE)
+       ===================================================================== */
+    function renderLogos() {
+      const savedLogo = localStorage.getItem(KEYS.LOGO);
+      const html = savedLogo
+        ? `<img src="${savedLogo}" alt="Logo SMA Negeri 29 Maluku Tengah" />`
+        : DEFAULT_LOGO_SVG;
+      document.getElementById("headerLogoBox").innerHTML = html;
+      document.getElementById("heroLogoBox").innerHTML = html;
+    }
+
+    function handleLogoUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          localStorage.setItem(KEYS.LOGO, ev.target.result);
+          renderLogos();
+          showToast("Logo sekolah berhasil diperbarui.");
+        } catch (err) {
+          showToast("Ukuran gambar terlalu besar untuk penyimpanan lokal.");
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    /* =====================================================================
+       ALUR PESERTA DIDIK
+       ===================================================================== */
+    function checkSavedSessionOnLanding() {
+      try {
+        const raw = localStorage.getItem(KEYS.SESSION);
+        if (raw) {
+          const s = JSON.parse(raw);
+          if (s && s.started && !s.submitted) {
+            document.getElementById("resumeBanner").classList.remove("hidden");
+            document.getElementById("btnResumeExam").classList.remove("hidden");
+          }
+        }
+      } catch (e) {}
+    }
+
+    function startFlow() {
+      showView("viewIdentity");
+    }
+
+    function submitIdentity() {
+      const nama = document.getElementById("inputNama").value.trim();
+      const kelas = document.getElementById("inputKelas").value.trim();
+      const absen = document.getElementById("inputAbsen").value.trim();
+      const errBox = document.getElementById("identityError");
+
+      if (!nama || !kelas || !absen) {
+        errBox.textContent = "Semua kolom identitas (Nama Lengkap, Kelas, dan Nomor Absen) wajib diisi.";
+        errBox.classList.remove("hidden");
+        return;
+      }
+      errBox.classList.add("hidden");
+
+      activeSession = {
+        id: "S-" + Date.now() + "-" + Math.floor(Math.random() * 1000),
+        student: { nama, kelas, absen },
+        answers: {},
+        started: false,
+        submitted: false,
+        endTime: null
+      };
+
+      document.getElementById("instNama").textContent = nama;
+      document.getElementById("instKelas").textContent = kelas;
+      document.getElementById("instAbsen").textContent = absen;
+      showView("viewInstructions");
+    }
+
+    function startExamNow() {
+      activeSession.started = true;
+      activeSession.startedAt = new Date().toISOString();
+      activeSession.endTime = Date.now() + APP_CONFIG.durationMinutes * 60 * 1000;
+      saveSession();
+      currentIndex = 0;
+      enterExamUI();
+    }
+
+    function resumeSavedExam() {
+      try {
+        activeSession = JSON.parse(localStorage.getItem(KEYS.SESSION));
+        if (!activeSession) return;
+        currentIndex = 0;
+        enterExamUI();
+      } catch (e) {
+        showToast("Gagal memulihkan sesi sebelumnya.");
+      }
+    }
+
+    function saveSession() {
+      try {
+        localStorage.setItem(KEYS.SESSION, JSON.stringify(activeSession));
+      } catch (e) {}
+    }
+
+    function enterExamUI() {
+      document.getElementById("headerStudentInfo").textContent =
+        `${activeSession.student.nama} (${activeSession.student.kelas})`;
+      showView("viewExam");
+      renderNavGrid();
+      renderQuestion(currentIndex);
+      updateProgress();
+      startTimer();
+    }
+
+    function startTimer() {
+      clearInterval(timerInterval);
+      const tick = () => {
+        if (!activeSession || activeSession.submitted) return clearInterval(timerInterval);
+        const remainingMs = activeSession.endTime - Date.now();
+        if (remainingMs <= 0) {
+          document.getElementById("headerTimer").textContent = "00:00";
+          clearInterval(timerInterval);
+          showToast("Waktu habis! Jawaban dikumpulkan secara otomatis.");
+          finalizeSubmission(true);
+          return;
+        }
+        const totalSec = Math.floor(remainingMs / 1000);
+        const m = String(Math.floor(totalSec / 60)).padStart(2, "0");
+        const s = String(totalSec % 60).padStart(2, "0");
+        const el = document.getElementById("headerTimer");
+        el.textContent = `${m}:${s}`;
+        el.classList.toggle("danger", totalSec < 300);
+      };
+      tick();
+      timerInterval = setInterval(tick, 1000);
+    }
+
+    function renderQuestion(idx) {
+      currentIndex = idx;
+      const q = QUESTIONS[idx];
+      document.getElementById("qNumberBadge").textContent = `Soal ${q.id} dari ${QUESTIONS.length}`;
+      document.getElementById("qTypeBadge").textContent = q.type === "pg" ? "Pilihan Ganda" : "Esai";
+      document.getElementById("qText").textContent = q.text;
+
+      const pgWrap = document.getElementById("pgContainer");
+      const essayWrap = document.getElementById("essayContainer");
+
+      if (q.type === "pg") {
+        pgWrap.classList.remove("hidden");
+        essayWrap.classList.add("hidden");
+        pgWrap.innerHTML = "";
+        const selected = activeSession.answers[q.id] || "";
+        Object.keys(q.options).forEach(optKey => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "option-btn" + (selected === optKey ? " selected" : "");
+          btn.innerHTML = `<span class="option-key">${optKey}</span><span>${q.options[optKey]}</span>`;
+          btn.onclick = () => selectPG(q.id, optKey);
+          pgWrap.appendChild(btn);
+        });
+      } else {
+        pgWrap.classList.add("hidden");
+        essayWrap.classList.remove("hidden");
+        const input = document.getElementById("essayInput");
+        input.value = activeSession.answers[q.id] || "";
+        updateEssayCounter(input.value);
+      }
+
+      document.getElementById("btnPrev").disabled = idx === 0;
+      document.getElementById("btnNext").disabled = idx === QUESTIONS.length - 1;
+      renderNavGrid();
+    }
+
+    function selectPG(qId, optKey) {
+      activeSession.answers[qId] = optKey;
+      saveSession();
+      renderQuestion(currentIndex);
+      updateProgress();
+    }
+
+    function handleEssayInput(e) {
+      const q = QUESTIONS[currentIndex];
+      if (q.type !== "essay") return;
+      activeSession.answers[q.id] = e.target.value;
+      saveSession();
+      updateEssayCounter(e.target.value);
+      updateProgress();
+      renderNavGrid();
+    }
+
+    function updateEssayCounter(text) {
+      const trimmed = text.trim();
+      const words = trimmed ? trimmed.split(/\s+/).length : 0;
+      document.getElementById("essayCounter").textContent = `${words} kata • ${text.length} karakter`;
+    }
+
+    function navigateQuestion(delta) {
+      const target = currentIndex + delta;
+      if (target >= 0 && target < QUESTIONS.length) renderQuestion(target);
+    }
+
+    function isAnswered(qId) {
+      const val = activeSession.answers[qId];
+      return typeof val === "string" && val.trim().length > 0;
+    }
+
+    function updateProgress() {
+      const count = QUESTIONS.filter(q => isAnswered(q.id)).length;
+      document.getElementById("headerProgress").textContent = `${count} / ${QUESTIONS.length} Terjawab`;
+    }
+
+    function renderNavGrid() {
+      const pgGrid = document.getElementById("navGridPG");
+      const essayGrid = document.getElementById("navGridEssay");
+      pgGrid.innerHTML = "";
+      essayGrid.innerHTML = "";
+
+      QUESTIONS.forEach((q, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "nav-num";
+        if (isAnswered(q.id)) btn.classList.add("answered");
+        if (idx === currentIndex) btn.classList.add("active");
+        btn.textContent = q.id;
+        btn.onclick = () => renderQuestion(idx);
+        if (q.type === "pg") pgGrid.appendChild(btn);
+        else essayGrid.appendChild(btn);
+      });
+    }
+
+    function confirmSubmitExam() {
+      const unanswered = QUESTIONS.filter(q => !isAnswered(q.id)).map(q => q.id);
+      let msg = "Apakah Anda yakin ingin mengumpulkan jawaban sekarang? Jawaban tidak dapat diubah setelah dikumpulkan.";
+      if (unanswered.length > 0) {
+        msg = `Perhatian! Masih ada ${unanswered.length} soal yang belum dijawab (Nomor: ${unanswered.join(", ")}). Tetap kumpulkan jawaban sekarang?`;
+      }
+      askConfirm("Konfirmasi Pengumpulan Jawaban", msg, () => finalizeSubmission(false));
+    }
+
+    function finalizeSubmission(isAuto) {
+      clearInterval(timerInterval);
+      activeSession.submitted = true;
+      activeSession.submittedAt = new Date().toISOString();
+      activeSession.autoSubmitted = !!isAuto;
+
+      // Hitung skor PG otomatis (disimpan untuk guru, TIDAK ditampilkan ke siswa)
+      let pgScore = 0;
+      QUESTIONS.filter(q => q.type === "pg").forEach(q => {
+        if (activeSession.answers[q.id] === q.key) pgScore += 4;
+      });
+
+      const resultObj = {
+        id: activeSession.id,
+        app: "ASAS_BINDO_XI_FASE_F_SMAN29_MALUKU_TENGAH",
+        student: activeSession.student,
+        answers: activeSession.answers,
+        pgScore: pgScore,
+        essayScores: { 16: null, 17: null, 18: null, 19: null, 20: null },
+        essayTotal: null,
+        finalScore: null,
+        graded: false,
+        submittedAt: activeSession.submittedAt,
+        autoSubmitted: activeSession.autoSubmitted
+      };
+
+      localStorage.setItem(KEYS.LAST_RESULT, JSON.stringify(resultObj));
+      localStorage.removeItem(KEYS.SESSION);
+
+      // Juga otomatis simpan ke daftar dashboard guru di perangkat yang sama
+      const subs = getTeacherSubmissions();
+      const idx = subs.findIndex(x => x.id === resultObj.id);
+      if (idx >= 0) subs[idx] = resultObj; else subs.push(resultObj);
+      saveTeacherSubmissions(subs);
+
+      // Tampilkan halaman selesai tanpa nilai & kunci
+      document.getElementById("doneNama").textContent = resultObj.student.nama;
+      document.getElementById("doneKelasAbsen").textContent = `${resultObj.student.kelas} / No. ${resultObj.student.absen}`;
+      document.getElementById("doneTime").textContent = new Date(resultObj.submittedAt).toLocaleString("id-ID");
+      showView("viewFinished");
+    }
+
+    function downloadStudentResultJSON() {
+      const raw = localStorage.getItem(KEYS.LAST_RESULT);
+      if (!raw) return showToast("Data hasil tidak ditemukan.");
+      const res = JSON.parse(raw);
+      const safeName = res.student.nama.toUpperCase().replace(/[^A-Z0-9]+/g, "_");
+      const safeKelas = res.student.kelas.toUpperCase().replace(/[^A-Z0-9]+/g, "_");
+      const fileName = `ASAS_BINDO_XI_${safeName}_${safeKelas}.json`;
+      downloadBlob(raw, fileName, "application/json");
+      showToast("File hasil asesmen berhasil diunduh.");
+    }
+
+    function confirmNewStudentSession() {
+      askConfirm(
+        "Mulai Sesi Baru",
+        "Pastikan Anda sudah mengunduh file hasil asesmen (JSON) sebelum kembali ke halaman awal. Lanjutkan?",
+        () => {
+          document.getElementById("inputNama").value = "";
+          document.getElementById("inputKelas").value = "";
+          document.getElementById("inputAbsen").value = "";
+          document.getElementById("resumeBanner").classList.add("hidden");
+          document.getElementById("btnResumeExam").classList.add("hidden");
+          showView("viewLanding");
+        }
+      );
+    }
+
+    function downloadBlob(content, filename, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    /* =====================================================================
+       DASHBOARD GURU (PROTECTED)
+       ===================================================================== */
+    function getTeacherPassword() {
+      return localStorage.getItem(KEYS.TEACHER_PASS) || APP_CONFIG.defaultTeacherPassword;
+    }
+
+    function openTeacherLogin() {
+      document.getElementById("teacherPassInput").value = "";
+      document.getElementById("loginError").classList.add("hidden");
+      openModal("modalLogin");
+    }
+
+    function verifyTeacherLogin() {
+      const entered = document.getElementById("teacherPassInput").value;
+      if (entered === getTeacherPassword()) {
+        closeModal("modalLogin");
+        showView("viewTeacher");
+        renderRekapTable();
+        populateGradeSelect();
+      } else {
+        const err = document.getElementById("loginError");
+        err.textContent = "Kata sandi salah. Silakan coba lagi.";
+        err.classList.remove("hidden");
+      }
+    }
+
+    function logoutTeacher() {
+      showView("viewLanding");
+    }
+
+    function openChangePasswordModal() {
+      document.getElementById("newTeacherPass").value = "";
+      openModal("modalChangePass");
+    }
+
+    function saveNewTeacherPassword() {
+      const np = document.getElementById("newTeacherPass").value.trim();
+      if (np.length < 4) return showToast("Kata sandi minimal 4 karakter.");
+      localStorage.setItem(KEYS.TEACHER_PASS, np);
+      closeModal("modalChangePass");
+      showToast("Kata sandi Dashboard Guru berhasil diubah.");
+    }
+
+    function switchTeacherTab(tab) {
+      document.getElementById("tabRekap").classList.toggle("hidden", tab !== "rekap");
+      document.getElementById("tabKoreksi").classList.toggle("hidden", tab !== "koreksi");
+      document.getElementById("tabKunci").classList.toggle("hidden", tab !== "kunci");
+
+      document.getElementById("tabBtnRekap").classList.toggle("active", tab === "rekap");
+      document.getElementById("tabBtnKoreksi").classList.toggle("active", tab === "koreksi");
+      document.getElementById("tabBtnKunci").classList.toggle("active", tab === "kunci");
+
+      if (tab === "rekap") renderRekapTable();
+      if (tab === "koreksi") { populateGradeSelect(); renderGradingDetail(); }
+    }
+
+    function getTeacherSubmissions() {
+      try {
+        return JSON.parse(localStorage.getItem(KEYS.SUBMISSIONS) || "[]");
+      } catch (e) { return []; }
+    }
+
+    function saveTeacherSubmissions(arr) {
+      localStorage.setItem(KEYS.SUBMISSIONS, JSON.stringify(arr));
+    }
+
+    function computePGScore(answers) {
+      let s = 0;
+      QUESTIONS.filter(q => q.type === "pg").forEach(q => {
+        if (answers && answers[q.id] === q.key) s += 4;
+      });
+      return s;
+    }
+
+    function renderRekapTable() {
+      const subs = getTeacherSubmissions();
+      const tbody = document.getElementById("rekapTableBody");
+      if (subs.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; padding:24px; color:var(--text-muted);">Belum ada data peserta didik. Gunakan tombol <strong>Impor File JSON Siswa</strong> untuk memuat hasil asesmen.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = subs.map((s, idx) => {
+        const pg = computePGScore(s.answers);
+        const essayScores = s.essayScores || {};
+        const allGraded = [16, 17, 18, 19, 20].every(id => typeof essayScores[id] === "number");
+        const essayTotal = allGraded ? [16, 17, 18, 19, 20].reduce((a, id) => a + essayScores[id], 0) : null;
+        const finalScore = allGraded ? (pg + essayTotal) : null;
+
+        return `
+          <tr>
+            <td>${idx + 1}</td>
+            <td><strong>${escapeHtml(s.student.nama)}</strong></td>
+            <td>${escapeHtml(s.student.kelas)}</td>
+            <td>${escapeHtml(String(s.student.absen))}</td>
+            <td>${pg}</td>
+            <td>${allGraded ? essayTotal : "-"}</td>
+            <td><strong>${allGraded ? finalScore : "-"}</strong></td>
+            <td><span class="status-badge ${allGraded ? "status-done" : "status-wait"}">${allGraded ? "Sudah Dinilai" : "Perlu Koreksi Esai"}</span></td>
+            <td class="no-print" style="white-space:nowrap;">
+              <button class="btn btn-primary btn-sm" onclick="goToGradeStudent('${s.id}')">Koreksi</button>
+              <button class="btn btn-danger btn-sm" onclick="deleteSubmission('${s.id}')">Hapus</button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function goToGradeStudent(id) {
+      switchTeacherTab("koreksi");
+      document.getElementById("selectStudentGrade").value = id;
+      renderGradingDetail();
+    }
+
+    function deleteSubmission(id) {
+      askConfirm("Hapus Data Siswa", "Apakah Anda yakin ingin menghapus data hasil asesmen peserta didik ini?", () => {
+        const subs = getTeacherSubmissions().filter(x => x.id !== id);
+        saveTeacherSubmissions(subs);
+        renderRekapTable();
+        populateGradeSelect();
+        showToast("Data berhasil dihapus.");
+      });
+    }
+
+    function handleImportJSONFiles(e) {
+      const files = Array.from(e.target.files);
+      if (!files.length) return;
+      const subs = getTeacherSubmissions();
+      let imported = 0;
+
+      Promise.all(files.map(file => file.text().then(txt => {
+        try {
+          const obj = JSON.parse(txt);
+          if (obj && obj.student && obj.answers) {
+            if (!obj.id) obj.id = "IMP-" + Date.now() + "-" + Math.random();
+            if (!obj.essayScores) obj.essayScores = { 16: null, 17: null, 18: null, 19: null, 20: null };
+            const existIdx = subs.findIndex(x => x.id === obj.id);
+            if (existIdx >= 0) subs[existIdx] = obj;
+            else subs.push(obj);
+            imported++;
+          }
+        } catch (err) {}
+      }))).then(() => {
+        saveTeacherSubmissions(subs);
+        renderRekapTable();
+        populateGradeSelect();
+        showToast(`${imported} file hasil siswa berhasil diimpor.`);
+        e.target.value = "";
+      });
+    }
+
+    function populateGradeSelect() {
+      const subs = getTeacherSubmissions();
+      const sel = document.getElementById("selectStudentGrade");
+      if (subs.length === 0) {
+        sel.innerHTML = `<option value="">-- Belum ada data siswa --</option>`;
+        document.getElementById("gradingDetailContainer").innerHTML = "";
+        return;
+      }
+      const prev = sel.value;
+      sel.innerHTML = subs.map(s =>
+        `<option value="${s.id}">${escapeHtml(s.student.nama)} (${escapeHtml(s.student.kelas)} - No. ${escapeHtml(String(s.student.absen))})</option>`
+      ).join("");
+      if (prev && subs.some(s => s.id === prev)) sel.value = prev;
+    }
+
+    function renderGradingDetail() {
+      const id = document.getElementById("selectStudentGrade").value;
+      const container = document.getElementById("gradingDetailContainer");
+      const subs = getTeacherSubmissions();
+      const s = subs.find(x => x.id === id);
+      if (!s) {
+        container.innerHTML = "";
+        return;
+      }
+
+      const pgScore = computePGScore(s.answers);
+      const pgDetails = QUESTIONS.filter(q => q.type === "pg").map(q => {
+        const ans = s.answers[q.id] || "-";
+        const ok = ans === q.key;
+        return `<tr>
+          <td>${q.id}</td>
+          <td>${ans}</td>
+          <td><strong>${q.key}</strong></td>
+          <td><span class="status-badge ${ok ? "status-done" : "status-wait"}">${ok ? "Benar (4)" : "Salah (0)"}</span></td>
+        </tr>`;
+      }).join("");
+
+      const essayScores = s.essayScores || {};
+      const essayCards = QUESTIONS.filter(q => q.type === "essay").map(q => {
+        const currentScore = typeof essayScores[q.id] === "number" ? essayScores[q.id] : null;
+        const buttons = [0, 2, 4, 6, 8].map(val =>
+          `<button type="button" class="rubric-btn ${currentScore === val ? "active" : ""}" onclick="setEssayScore('${s.id}', ${q.id}, ${val})">Skor ${val}</button>`
+        ).join("");
+        return `
+          <div class="grade-card">
+            <div style="font-weight:800; color:var(--navy-dark); margin-bottom:6px;">Soal Esai No. ${q.id} (${q.tp})</div>
+            <p style="font-size:0.92rem; margin-bottom:10px;">${escapeHtml(q.text)}</p>
+            <div style="background:#fff; border:1px solid var(--border); padding:10px 12px; border-radius:8px; margin-bottom:10px;">
+              <strong style="font-size:0.8rem; color:var(--navy-light);">Jawaban Siswa:</strong><br/>
+              <span style="white-space:pre-line;">${escapeHtml(s.answers[q.id] || "(Tidak menjawab)")}</span>
+            </div>
+            <div style="background:var(--gold-soft); border:1px solid #ecd580; padding:10px 12px; border-radius:8px; font-size:0.86rem;">
+              <strong>Pedoman Jawaban:</strong> ${escapeHtml(q.guide)}
+            </div>
+            <div class="rubric-btns">${buttons}</div>
+          </div>
+        `;
+      }).join("");
+
+      const allGraded = [16, 17, 18, 19, 20].every(eid => typeof essayScores[eid] === "number");
+      const essayTotal = allGraded ? [16, 17, 18, 19, 20].reduce((a, eid) => a + essayScores[eid], 0) : 0;
+
+      container.innerHTML = `
+        <div class="meta-grid" style="margin-top:0;">
+          <div class="meta-item"><span>Nama Lengkap</span><strong>${escapeHtml(s.student.nama)}</strong></div>
+          <div class="meta-item"><span>Kelas / No. Absen</span><strong>${escapeHtml(s.student.kelas)} / ${escapeHtml(String(s.student.absen))}</strong></div>
+          <div class="meta-item"><span>Skor PG (Otomatis)</span><strong>${pgScore} / 60</strong></div>
+          <div class="meta-item"><span>Nilai Akhir</span><strong>${allGraded ? (pgScore + essayTotal) + " / 100" : "Menunggu semua esai dinilai"}</strong></div>
+        </div>
+
+        <h3 style="color:var(--navy-dark); margin:16px 0 8px;">Rincian Jawaban Pilihan Ganda</h3>
+        <div class="table-wrap" style="margin-bottom:20px;">
+          <table>
+            <thead><tr><th>No</th><th>Jawaban Siswa</th><th>Kunci</th><th>Hasil</th></tr></thead>
+            <tbody>${pgDetails}</tbody>
+          </table>
+        </div>
+
+        <h3 style="color:var(--navy-dark); margin:16px 0 8px;">Koreksi Jawaban Esai (Rubrik: 0, 2, 4, 6, 8)</h3>
+        ${essayCards}
+      `;
+    }
+
+    function setEssayScore(studentId, qId, score) {
+      const subs = getTeacherSubmissions();
+      const s = subs.find(x => x.id === studentId);
+      if (!s) return;
+      if (!s.essayScores) s.essayScores = {};
+      s.essayScores[qId] = score;
+
+      const allGraded = [16, 17, 18, 19, 20].every(eid => typeof s.essayScores[eid] === "number");
+      if (allGraded) {
+        s.essayTotal = [16, 17, 18, 19, 20].reduce((a, eid) => a + s.essayScores[eid], 0);
+        s.pgScore = computePGScore(s.answers);
+        s.finalScore = s.pgScore + s.essayTotal;
+        s.graded = true;
+      }
+      saveTeacherSubmissions(subs);
+      renderGradingDetail();
+      renderRekapTable();
+      showToast(`Skor esai No. ${qId} disimpan (${score}).`);
+    }
+
+    function renderAnswerKeyTab() {
+      const pgHtml = QUESTIONS.filter(q => q.type === "pg").map(q => `
+        <div class="grade-card" style="padding:12px 16px;">
+          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; margin-bottom:4px;">
+            <strong>No. ${q.id} &bull; ${q.tp} (${q.level})</strong>
+            <span class="status-badge status-done">Kunci: ${q.key}</span>
+          </div>
+          <div style="font-size:0.9rem; color:var(--text-muted);">${escapeHtml(q.text)}</div>
+        </div>
+      `).join("");
+      document.getElementById("answerKeyPG").innerHTML = pgHtml;
+
+      const essayHtml = QUESTIONS.filter(q => q.type === "essay").map(q => `
+        <div class="grade-card" style="padding:12px 16px;">
+          <div style="font-weight:800; color:var(--navy-dark); margin-bottom:4px;">No. ${q.id} &bull; ${q.tp} (${q.level})</div>
+          <p style="font-size:0.92rem; margin-bottom:6px;">${escapeHtml(q.text)}</p>
+          <p style="font-size:0.86rem; color:var(--text-muted);"><strong>Pedoman:</strong> ${escapeHtml(q.guide)}</p>
+        </div>
+      `).join("");
+      document.getElementById("answerKeyEssay").innerHTML = essayHtml;
+    }
+
+    function exportRekapCSV() {
+      const subs = getTeacherSubmissions();
+      if (!subs.length) return showToast("Belum ada data untuk diekspor.");
+      const rows = [["No", "Nama Lengkap", "Kelas", "No Absen", "Skor PG", "Skor Esai", "Nilai Akhir", "Status"]];
+      subs.forEach((s, idx) => {
+        const pg = computePGScore(s.answers);
+        const es = s.essayScores || {};
+        const ok = [16, 17, 18, 19, 20].every(id => typeof es[id] === "number");
+        const esTotal = ok ? [16, 17, 18, 19, 20].reduce((a, id) => a + es[id], 0) : "";
+        const akhir = ok ? (pg + esTotal) : "";
+        rows.push([idx + 1, `"${s.student.nama.replace(/"/g, '""')}"`, s.student.kelas, s.student.absen, pg, esTotal, akhir, ok ? "Sudah Dinilai" : "Perlu Koreksi Esai"]);
+      });
+      const csv = rows.map(r => r.join(",")).join("\n");
+      downloadBlob(csv, "REKAP_NILAI_ASAS_BINDO_XI_SMAN29_MALUKU_TENGAH.csv", "text/csv;charset=utf-8;");
+      showToast("Rekap CSV berhasil diunduh.");
+    }
+
+    function exportBackupJSON() {
+      const subs = getTeacherSubmissions();
+      downloadBlob(JSON.stringify(subs, null, 2), "BACKUP_SEMUA_DATA_ASAS_BINDO_XI.json", "application/json");
+      showToast("Backup JSON berhasil diunduh.");
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+  </script>
+</body>
+</html>
